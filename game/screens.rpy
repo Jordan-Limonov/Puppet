@@ -1507,6 +1507,144 @@ define bubble.expand_area = {
     "thought" : (0, 0, 0, 0),
 }
 
+screen day_menu(day, nextDay=Return(true)):
+    frame:
+        xalign 0.5 ypos 50
+        vbox:
+            text "[day]"
+            button:
+                text "Advance"
+                action nextDay
+            button:
+                text "Save"
+                action ShowTransient("save")
+            button:
+                text "Return"
+                action Jump("endGame")
+
+style button:
+    background "#e2e2e2"
+    hover_background "#ffffff"
+    xsize 300
+style button_text:
+    color "#000"
+    selected_color "#1c54f0"
+style bar:
+    color "#fff"
+    xsize 300
+    ysize 20
+
+screen battle():
+    python:
+        # character stats defined as [level,atk, def, spd, hp, ammoCapacity]
+        currLevel = [0,0,0,0]
+        maxHP = [-1,-1,-1,-1]
+        atk = [-1,-1,-1,-1]
+        defense = [-1,-1,-1,-1]
+        spd = [-1,-1,-1,-1]
+        maxAmmo = [-1,-1,-1,-1]
+        charNames = ["Puppet","Test2","Test3","Test4"]
+        for i in range(4):
+            match currLineup[i]:
+                case "puppet":
+                    charNames[i] = puppet
+                    currLevel[i] = puppetStats[0]
+                    atk[i] = puppetStats[1]
+                    defense[i] = puppetStats[2]
+                    spd[i] = puppetStats[3]
+                    maxHP[i] = puppetStats[4]
+                    maxAmmo[i] = puppetStats[5]
+                case "doe":
+                    charNames[i] = doe
+                case "kurt":
+                    charNames[i] = kurt
+                case "tanya":
+                    charNames[i] = tanya
+                case "winona":
+                    charNames[i] = winona
+                case "cade":
+                    charNames[i] = cade
+                case "sawyer":
+                    charNames[i] = sawyer
+        currAmmo = maxAmmo
+        currHP = maxHP
+
+    frame:
+        background "images/backgrounds/tempBG.png"
+        # character statuses
+        frame:
+            background "images/backgrounds/blank.png"
+            xalign 0 yalign 1.0
+            hbox:
+                spacing 10
+                frame:
+                    vbox:
+                        text "Lv. [currLevel[0]] [charNames[0]]" size 40 xalign 0.5
+                        text "HP ([currHP[0]]/[maxHP[0]])" size 30
+                        bar value currHP[0] range maxHP[0]:
+                            left_bar "images/bars/n.png"
+                        text "Ammo ([currAmmo[0]]/[maxAmmo[0]])"
+                        bar value currAmmo[0] range maxAmmo[0]:
+                            left_bar "images/bars/n.png"
+                frame:
+                    vbox:
+                        text "Lv. [currLevel[1]] [charNames[1]]" size 40 xalign 0.5
+                        text "HP (999/999)" size 30
+                        bar value 50 range 100:
+                            left_bar "images/bars/n.png"
+                        text "Ammo"
+                        bar value 7 range 10:
+                            left_bar "images/bars/n.png"
+                frame:
+                    vbox:
+                        text "Lv. [currLevel[2]] [charNames[2]]" size 40 xalign 0.5
+                        text "HP" size 30
+                        bar value 50 range 100:
+                            left_bar "images/bars/n.png"
+                        text "Ammo"
+                        bar value 7 range 10:
+                            left_bar "images/bars/n.png"
+                frame:
+                    vbox:
+                        text "Lv. [currLevel[3]] [charNames[3]]" size 40 xalign 0.5
+                        text "HP" size 30
+                        bar value 50 range 100:
+                            left_bar "images/bars/n.png"
+                        text "Ammo"
+                        bar value 10 range 10:
+                            left_bar "images/bars/n.png"
+        frame:
+            xalign 1.0 yalign 1.0
+            vbox:
+                button:
+                    text "Attack" size 50
+                    action Notify("Clicked Attack")
+                button:
+                    text "Gun" size 50
+                    action Notify("Clicked Gun")
+                button:
+                    text "Reload" size 50
+                    action Notify("Clicked Reload")
+                button:
+                    text "Items" size 50
+                    action Notify("Clicked Items")
+                button:
+                    text "Cover" size 50
+                    action Notify("Clicked Cover")
+
+        #frame:
+        #    xalign 0.5 ypos 50
+        #    button:
+        #        action Call("toggleMenu")
+        #        text "Toggle"
+        frame:
+            xalign 0.5 ypos 50
+            vbox:
+                text "Debug Showing Stats for Puppet"
+                text "Atk: [atk[0]]"
+                text "Def: [defense[0]]"
+                text "Spd: [spd[0]]"
+
 
 
 ################################################################################

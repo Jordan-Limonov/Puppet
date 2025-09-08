@@ -6,12 +6,18 @@
 define n = Character("")
 define ni = Character("", what_italic=True)
 define puppet = Character("[p]")
+# character stats defined as [level,atk, def, spd, hp, ammoCapacity]
+define puppetStats = [1,1,1,1,10,3]
+# defines "pity" counts for [atk,def,spd,hp]
+define puppetStatCounter = [0,0,0,0]
 define doe = Character("[s1]")
 define kurt = Character("[s2]")
 define tanya = Character("[s3]")
 define winona = Character("[s4]")
 define cade = Character("[s5]")
 define sawyer = Character("[s6]")
+
+define currLineup = ["puppet", "doe", "kurt", "tanya"]
 
 # The game starts here.
 
@@ -79,4 +85,15 @@ label nameSoldiers:
     winona "Understood, [puppet]."
     puppet "Move out!"
     # move to menu
+    python:
+        dayState = 1
     jump menu
+
+label endGame:
+    return
+
+# TODO: maybe remove this later
+label toggleMenu:
+    python:
+        quick_menu = not quick_menu
+    call screen battle
